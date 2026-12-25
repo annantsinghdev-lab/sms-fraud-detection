@@ -28,6 +28,13 @@ services:
           type: web
           name: sms-fraud-ml-service
           envVarKey: RENDER_EXTERNAL_URL
+      # The Llama defaults in the code are not available on Groq for this project
+      - key: AGENT_MODEL
+        value: openai/gpt-oss-20b
+      - key: DECISION_MODEL
+        value: openai/gpt-oss-120b
+      - key: TRANSLATION_MODEL
+        value: openai/gpt-oss-120b
       # Render asks for these when the Blueprint is created
       - key: GROQ_API_KEY
         sync: false
