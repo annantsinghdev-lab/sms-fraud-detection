@@ -1,0 +1,37 @@
+# Render Blueprint: deploys the ML service and the Next.js app together.
+services:
+  - type: web
+    name: sms-fraud-ml-service
+    runtime: python
+    plan: free
+    rootDir: ml_service
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.6
+
+  - type: web
+    name: sms-fraud-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: sms-fraud-ml-service
+          envVarKey: RENDER_EXTERNAL_URL
+      # Render asks for these when the Blueprint is created
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
