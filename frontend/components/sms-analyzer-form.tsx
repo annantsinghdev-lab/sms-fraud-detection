@@ -239,7 +239,7 @@ export default function SmsAnalyzerForm() {
                     <CardTitle className="text-lg flex items-center gap-2">
                       🤖 Traditional ML Model
                       <span className="text-xs font-normal text-muted-foreground">
-                        (SVM + TF-IDF • 93.97% accuracy)
+                        (TF-IDF + Logistic Regression)
                       </span>
                     </CardTitle>
                     <div className={cn(

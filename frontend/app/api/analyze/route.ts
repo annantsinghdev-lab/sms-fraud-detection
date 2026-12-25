@@ -353,7 +353,7 @@ ${translationCaveat}
 
   if (detectionMethod !== "agents-only") {
     decisionPrompt += `
-Traditional ML Prediction (SVM + TF-IDF, 93.97% accuracy):
+Traditional ML Prediction (TF-IDF + Logistic Regression):
 ${mlResult ? JSON.stringify({
   prediction:   mlResult.prediction,
   confidence:   mlResult.confidence,
@@ -381,7 +381,7 @@ Classify overall fraud risk. Return only JSON:
   const decisionRes = await generateText({
     model: groq(DECISION_MODEL),
     system: `You are the Decision Engine. Combine LLM agent outputs and/or traditional ML prediction to classify SMS fraud risk.
-- ML (SVM+TF-IDF) is strong on statistical patterns; LLM agents reason contextually
+- ML (TF-IDF + Logistic Regression) is strong on statistical patterns; LLM agents reason contextually
 - The history agent captures prior fraudster behavior for this sender — weigh it heavily when high-risk history is present
 - When agents disagree, use mismatchExplanation and rationale to break ties
 - When translation was used, prefer agent signals over ML
